@@ -1,6 +1,6 @@
 import type { Language } from './i18n';
 
-export type SectionKey = 'about' | 'stack' | 'work' | 'education' | 'contact';
+export type SectionKey = 'about' | 'stack' | /* HIDDEN(work): 'work' | */ 'education' | 'contact';
 
 export type WorkEntry = {
   dates: string;
@@ -61,7 +61,7 @@ export type Content = {
   sections: Record<SectionKey, { id: string; command: string }>;
   heroMessages: readonly string[];
   about: readonly string[];
-  work: readonly WorkEntry[];
+  // HIDDEN(work): work: readonly WorkEntry[];
   education: {
     years: string;
     course: string;
@@ -77,7 +77,7 @@ export type Content = {
 export const SECTION_ORDER: readonly SectionKey[] = [
   'about',
   'stack',
-  'work',
+  // HIDDEN(work): 'work',
   'education',
   'contact',
 ];
@@ -140,7 +140,7 @@ const en: Content = {
   sections: {
     about: { id: 'about', command: 'cat about.txt' },
     stack: { id: 'stack', command: 'ls stack/' },
-    work: { id: 'work', command: 'git log work' },
+    // HIDDEN(work): work: { id: 'work', command: 'git log work' },
     education: { id: 'edu', command: 'cat education.md' },
     contact: { id: 'contact', command: 'contact --list' },
   },
@@ -154,61 +154,61 @@ const en: Content = {
     'I am a software developer and system administrator focused on secure infrastructure, practical product delivery, and dependable operations.',
     'I work across software engineering, systems administration, and security-focused infrastructure, with a strong focus on reliability, automation, and maintainable operations.',
   ],
-  work: [
-    {
-      dates: 'Jul 2026 – Present',
-      place: 'Malveira · Hybrid',
-      role: 'Developer',
-      company: 'Quantinfor - Consultoria Informática',
-      summary:
-        'Software Development for multiple environments, including Cegid PHC. Maintenance and creation of Software Projects. Development of internal tools and platforms, using Repository history tracking projects, such as Git. Building AI-assistants and AI-related integrations for internal products.',
-      tags: ['informatics', 'software-prototyping', 'git', 'cegid-phc'],
-    },
-    {
-      dates: 'Jan 2026 – Apr 2026',
-      place: 'Malveira · Hybrid',
-      role: 'Software Developer Intern',
-      company: 'Quantinfor - Consultoria Informática',
-      summary:
-        'Software development internship focused on multiple environments and internal platform tooling.',
-      tags: ['git', 'dotnet', 'csharp', 'python', 'software-prototyping'],
-    },
-    {
-      dates: 'Oct 2025 – Present',
-      place: 'Remote',
-      role: 'Head of Systems / System Administrator',
-      company: 'LunarLabs LLC',
-      summary:
-        "Build and maintain the company's infrastructure: Proxmox hypervisors, Docker services and the developer platforms (Forgejo, CI runners, internal tools). Run the company VPN (Headscale), DNS in Cloudflare, password management (Vaultwarden) and monitoring (Grafana). Manage Microsoft 365 and Entra ID for Single Sign-On (SSO) and mail. Handle security hardening, off-site backups and staff access.",
-      tags: ['informatics', 'docker', 'proxmox', 'microsoft-365', 'sso'],
-    },
-    {
-      dates: 'Aug 2025 – Present',
-      place: 'Remote',
-      role: 'System Administrator and Operations Manager',
-      company: 'Darkless Ltd.',
-      summary:
-        'Run the infrastructure of a hosting company with its own network (AS197924): a Proxmox hypervisor cluster, core switching and BGP peering with the datacenter. Manage the customer platforms (Pterodactyl game hosting, VPS and dedicated servers through TenantOS, Paymenter billing). Run the company VPN (Headscale), DNS (Cloudflare and PowerDNS), mail, off-site backups (Proxmox Backup Server) and monitoring (Grafana, Prometheus). Manage Microsoft 365 and Entra ID for Single Sign-On (SSO) and mail. Handle incident response, security hardening, customer support tickets and automations.',
-      tags: ['server-administration', 'proxmox', 'pterodactyl', 'microsoft-365', 'automation'],
-    },
-    {
-      dates: 'Apr 2025 – Jun 2025',
-      role: 'Software Developer (Internship)',
-      company: 'Visao Logica - Comercio Artigos de Informatica, Lda.',
-      summary:
-        'Worked on Primavera WebAPI and PEX Advanced extensibility (C# and Python), built middleware for WebAPI integrations, developed SIP/PBX and internal tooling concepts, configured Sophos Firewall, and implemented Primavera ERP synchronization flows.',
-      tags: ['csharp', 'python', 'php', 'pbx', 'sophos-firewall'],
-    },
-    {
-      dates: 'Feb 2025 – Oct 2026',
-      place: 'Remote',
-      role: 'Senior System Administrator',
-      company: 'Scala Studios',
-      summary:
-        'Managed security and infrastructure for a Minecraft network, including Proxmox hypervisors, game servers and developer platforms. Enforced 2FA across all accounts and put internal services and databases behind a private VPN (Headscale). Handled incident response, off-site backups and migrations between providers.',
-      tags: ['infrastructure-management', 'linux', 'proxmox', 'youtrack', 'mailcow', 'headscale'],
-    },
-  ],
+  // HIDDEN(work): work: [
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Jul 2026 – Present',
+      // HIDDEN(work): place: 'Malveira · Hybrid',
+      // HIDDEN(work): role: 'Developer',
+      // HIDDEN(work): company: 'Quantinfor - Consultoria Informática',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Software Development for multiple environments, including Cegid PHC. Maintenance and creation of Software Projects. Development of internal tools and platforms, using Repository history tracking projects, such as Git. Building AI-assistants and AI-related integrations for internal products.',
+      // HIDDEN(work): tags: ['informatics', 'software-prototyping', 'git', 'cegid-phc'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Jan 2026 – Apr 2026',
+      // HIDDEN(work): place: 'Malveira · Hybrid',
+      // HIDDEN(work): role: 'Software Developer Intern',
+      // HIDDEN(work): company: 'Quantinfor - Consultoria Informática',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Software development internship focused on multiple environments and internal platform tooling.',
+      // HIDDEN(work): tags: ['git', 'dotnet', 'csharp', 'python', 'software-prototyping'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Oct 2025 – Present',
+      // HIDDEN(work): place: 'Remote',
+      // HIDDEN(work): role: 'Head of Systems / System Administrator',
+      // HIDDEN(work): company: 'LunarLabs LLC',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): "Build and maintain the company's infrastructure: Proxmox hypervisors, Docker services and the developer platforms (Forgejo, CI runners, internal tools). Run the company VPN (Headscale), DNS in Cloudflare, password management (Vaultwarden) and monitoring (Grafana). Manage Microsoft 365 and Entra ID for Single Sign-On (SSO) and mail. Handle security hardening, off-site backups and staff access.",
+      // HIDDEN(work): tags: ['informatics', 'docker', 'proxmox', 'microsoft-365', 'sso'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Aug 2025 – Present',
+      // HIDDEN(work): place: 'Remote',
+      // HIDDEN(work): role: 'System Administrator and Operations Manager',
+      // HIDDEN(work): company: 'Darkless Ltd.',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Run the infrastructure of a hosting company with its own network (AS197924): a Proxmox hypervisor cluster, core switching and BGP peering with the datacenter. Manage the customer platforms (Pterodactyl game hosting, VPS and dedicated servers through TenantOS, Paymenter billing). Run the company VPN (Headscale), DNS (Cloudflare and PowerDNS), mail, off-site backups (Proxmox Backup Server) and monitoring (Grafana, Prometheus). Manage Microsoft 365 and Entra ID for Single Sign-On (SSO) and mail. Handle incident response, security hardening, customer support tickets and automations.',
+      // HIDDEN(work): tags: ['server-administration', 'proxmox', 'pterodactyl', 'microsoft-365', 'automation'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Apr 2025 – Jun 2025',
+      // HIDDEN(work): role: 'Software Developer (Internship)',
+      // HIDDEN(work): company: 'Visao Logica - Comercio Artigos de Informatica, Lda.',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Worked on Primavera WebAPI and PEX Advanced extensibility (C# and Python), built middleware for WebAPI integrations, developed SIP/PBX and internal tooling concepts, configured Sophos Firewall, and implemented Primavera ERP synchronization flows.',
+      // HIDDEN(work): tags: ['csharp', 'python', 'php', 'pbx', 'sophos-firewall'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Feb 2025 – Oct 2026',
+      // HIDDEN(work): place: 'Remote',
+      // HIDDEN(work): role: 'Senior System Administrator',
+      // HIDDEN(work): company: 'Scala Studios',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Managed security and infrastructure for a Minecraft network, including Proxmox hypervisors, game servers and developer platforms. Enforced 2FA across all accounts and put internal services and databases behind a private VPN (Headscale). Handled incident response, off-site backups and migrations between providers.',
+      // HIDDEN(work): tags: ['infrastructure-management', 'linux', 'proxmox', 'youtrack', 'mailcow', 'headscale'],
+    // HIDDEN(work): },
+  // HIDDEN(work): ],
   education: {
     years: '2023–2026',
     course: 'Professional Course, IT Systems',
@@ -294,7 +294,7 @@ const pt: Content = {
   sections: {
     about: { id: 'sobre', command: 'cat sobre.txt' },
     stack: { id: 'stack', command: 'ls stack/' },
-    work: { id: 'trabalho', command: 'git log trabalho' },
+    // HIDDEN(work): work: { id: 'trabalho', command: 'git log trabalho' },
     education: { id: 'formacao', command: 'cat formacao.md' },
     contact: { id: 'contacto', command: 'contacto --lista' },
   },
@@ -308,61 +308,61 @@ const pt: Content = {
     'Sou programador e administrador de sistemas, focado em infraestrutura segura, entrega prática de produto e operações fiáveis.',
     'Trabalho entre engenharia de software, administração de sistemas e infraestrutura focada em segurança, com grande foco em fiabilidade, automação e operações fáceis de manter.',
   ],
-  work: [
-    {
-      dates: 'Jul 2026 – Atual',
-      place: 'Malveira · Híbrido',
-      role: 'Programador',
-      company: 'Quantinfor - Consultoria Informática',
-      summary:
-        'Desenvolvimento de software para vários ambientes, incluindo Cegid PHC. Manutenção e criação de projetos de software. Desenvolvimento de ferramentas e plataformas internas, com controlo de versões em Git. Criação de assistentes de IA e integrações de IA para produtos internos.',
-      tags: ['informática', 'prototipagem-de-software', 'git', 'cegid-phc'],
-    },
-    {
-      dates: 'Jan 2026 – Abr 2026',
-      place: 'Malveira · Híbrido',
-      role: 'Estagiário de Desenvolvimento de Software',
-      company: 'Quantinfor - Consultoria Informática',
-      summary:
-        'Estágio em desenvolvimento de software, focado em vários ambientes e em ferramentas para plataformas internas.',
-      tags: ['git', 'dotnet', 'csharp', 'python', 'prototipagem-de-software'],
-    },
-    {
-      dates: 'Out 2025 – Atual',
-      place: 'Remoto',
-      role: 'Responsável de Sistemas / Administrador de Sistemas',
-      company: 'LunarLabs LLC',
-      summary:
-        'Construo e mantenho a infraestrutura da empresa: hipervisores Proxmox, serviços Docker e as plataformas de desenvolvimento (Forgejo, runners de CI, ferramentas internas). Giro a VPN da empresa (Headscale), o DNS na Cloudflare, a gestão de palavras-passe (Vaultwarden) e a monitorização (Grafana). Administro o Microsoft 365 e o Entra ID para Single Sign-On (SSO) e email. Trato do reforço de segurança, das cópias de segurança externas e dos acessos da equipa.',
-      tags: ['informática', 'docker', 'proxmox', 'microsoft-365', 'sso'],
-    },
-    {
-      dates: 'Ago 2025 – Atual',
-      place: 'Remoto',
-      role: 'Administrador de Sistemas e Gestor de Operações',
-      company: 'Darkless Ltd.',
-      summary:
-        'Giro a infraestrutura de uma empresa de alojamento com rede própria (AS197924): um cluster de hipervisores Proxmox, switching de núcleo e peering BGP com o datacenter. Administro as plataformas de clientes (alojamento de jogos com Pterodactyl, VPS e servidores dedicados através do TenantOS, faturação com Paymenter). Giro a VPN da empresa (Headscale), o DNS (Cloudflare e PowerDNS), o email, as cópias de segurança externas (Proxmox Backup Server) e a monitorização (Grafana, Prometheus). Administro o Microsoft 365 e o Entra ID para Single Sign-On (SSO) e email. Trato da resposta a incidentes, do reforço de segurança, dos pedidos de suporte de clientes e de automatizações.',
-      tags: ['administração-de-servidores', 'proxmox', 'pterodactyl', 'microsoft-365', 'automação'],
-    },
-    {
-      dates: 'Abr 2025 – Jun 2025',
-      role: 'Programador de Software (Estágio)',
-      company: 'Visão Lógica - Comércio de Artigos de Informática, Lda.',
-      summary:
-        'Trabalhei na extensibilidade Primavera WebAPI e PEX Advanced (C# e Python), criei middleware para integrações com a WebAPI, desenvolvi conceitos de SIP/PBX e de ferramentas internas, configurei a firewall Sophos e implementei fluxos de sincronização com o Primavera ERP.',
-      tags: ['csharp', 'python', 'php', 'pbx', 'sophos-firewall'],
-    },
-    {
-      dates: 'Fev 2025 – Out 2026',
-      place: 'Remoto',
-      role: 'Administrador de Sistemas Sénior',
-      company: 'Scala Studios',
-      summary:
-        'Geri a segurança e a infraestrutura de uma rede de Minecraft, incluindo hipervisores Proxmox, servidores de jogo e plataformas de desenvolvimento. Implementei 2FA em todas as contas e coloquei serviços internos e bases de dados atrás de uma VPN privada (Headscale). Tratei da resposta a incidentes, das cópias de segurança externas e de migrações entre fornecedores.',
-      tags: ['gestão-de-infraestrutura', 'linux', 'proxmox', 'youtrack', 'mailcow', 'headscale'],
-    },
-  ],
+  // HIDDEN(work): work: [
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Jul 2026 – Atual',
+      // HIDDEN(work): place: 'Malveira · Híbrido',
+      // HIDDEN(work): role: 'Programador',
+      // HIDDEN(work): company: 'Quantinfor - Consultoria Informática',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Desenvolvimento de software para vários ambientes, incluindo Cegid PHC. Manutenção e criação de projetos de software. Desenvolvimento de ferramentas e plataformas internas, com controlo de versões em Git. Criação de assistentes de IA e integrações de IA para produtos internos.',
+      // HIDDEN(work): tags: ['informática', 'prototipagem-de-software', 'git', 'cegid-phc'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Jan 2026 – Abr 2026',
+      // HIDDEN(work): place: 'Malveira · Híbrido',
+      // HIDDEN(work): role: 'Estagiário de Desenvolvimento de Software',
+      // HIDDEN(work): company: 'Quantinfor - Consultoria Informática',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Estágio em desenvolvimento de software, focado em vários ambientes e em ferramentas para plataformas internas.',
+      // HIDDEN(work): tags: ['git', 'dotnet', 'csharp', 'python', 'prototipagem-de-software'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Out 2025 – Atual',
+      // HIDDEN(work): place: 'Remoto',
+      // HIDDEN(work): role: 'Responsável de Sistemas / Administrador de Sistemas',
+      // HIDDEN(work): company: 'LunarLabs LLC',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Construo e mantenho a infraestrutura da empresa: hipervisores Proxmox, serviços Docker e as plataformas de desenvolvimento (Forgejo, runners de CI, ferramentas internas). Giro a VPN da empresa (Headscale), o DNS na Cloudflare, a gestão de palavras-passe (Vaultwarden) e a monitorização (Grafana). Administro o Microsoft 365 e o Entra ID para Single Sign-On (SSO) e email. Trato do reforço de segurança, das cópias de segurança externas e dos acessos da equipa.',
+      // HIDDEN(work): tags: ['informática', 'docker', 'proxmox', 'microsoft-365', 'sso'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Ago 2025 – Atual',
+      // HIDDEN(work): place: 'Remoto',
+      // HIDDEN(work): role: 'Administrador de Sistemas e Gestor de Operações',
+      // HIDDEN(work): company: 'Darkless Ltd.',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Giro a infraestrutura de uma empresa de alojamento com rede própria (AS197924): um cluster de hipervisores Proxmox, switching de núcleo e peering BGP com o datacenter. Administro as plataformas de clientes (alojamento de jogos com Pterodactyl, VPS e servidores dedicados através do TenantOS, faturação com Paymenter). Giro a VPN da empresa (Headscale), o DNS (Cloudflare e PowerDNS), o email, as cópias de segurança externas (Proxmox Backup Server) e a monitorização (Grafana, Prometheus). Administro o Microsoft 365 e o Entra ID para Single Sign-On (SSO) e email. Trato da resposta a incidentes, do reforço de segurança, dos pedidos de suporte de clientes e de automatizações.',
+      // HIDDEN(work): tags: ['administração-de-servidores', 'proxmox', 'pterodactyl', 'microsoft-365', 'automação'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Abr 2025 – Jun 2025',
+      // HIDDEN(work): role: 'Programador de Software (Estágio)',
+      // HIDDEN(work): company: 'Visão Lógica - Comércio de Artigos de Informática, Lda.',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Trabalhei na extensibilidade Primavera WebAPI e PEX Advanced (C# e Python), criei middleware para integrações com a WebAPI, desenvolvi conceitos de SIP/PBX e de ferramentas internas, configurei a firewall Sophos e implementei fluxos de sincronização com o Primavera ERP.',
+      // HIDDEN(work): tags: ['csharp', 'python', 'php', 'pbx', 'sophos-firewall'],
+    // HIDDEN(work): },
+    // HIDDEN(work): {
+      // HIDDEN(work): dates: 'Fev 2025 – Out 2026',
+      // HIDDEN(work): place: 'Remoto',
+      // HIDDEN(work): role: 'Administrador de Sistemas Sénior',
+      // HIDDEN(work): company: 'Scala Studios',
+      // HIDDEN(work): summary:
+        // HIDDEN(work): 'Geri a segurança e a infraestrutura de uma rede de Minecraft, incluindo hipervisores Proxmox, servidores de jogo e plataformas de desenvolvimento. Implementei 2FA em todas as contas e coloquei serviços internos e bases de dados atrás de uma VPN privada (Headscale). Tratei da resposta a incidentes, das cópias de segurança externas e de migrações entre fornecedores.',
+      // HIDDEN(work): tags: ['gestão-de-infraestrutura', 'linux', 'proxmox', 'youtrack', 'mailcow', 'headscale'],
+    // HIDDEN(work): },
+  // HIDDEN(work): ],
   education: {
     years: '2023–2026',
     course: 'Curso Profissional de Técnico de Informática – Sistemas',
