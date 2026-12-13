@@ -11,7 +11,7 @@ import {
   STACK,
   type Content,
   type EducationItem,
-  type WorkEntry,
+  // HIDDEN(work): type WorkEntry,
 } from './content';
 import { ARTEM_IMAGE } from './artem';
 import { avatarUrl, formatStars, languageColor, repoUrl, type LanguageGroup, type Repo } from './github';
@@ -124,26 +124,26 @@ function renderStack(content: Content): string {
     </section>`;
 }
 
-function renderWorkEntry(entry: WorkEntry): string {
-  const place = entry.place ? ` ${muted(`· ${escapeHtml(entry.place)}`)}` : '';
-  return `
-      <article class="entry" data-reveal>
-        <div><span class="date">${escapeHtml(entry.dates)}</span>${place}</div>
-        <div class="role">${escapeHtml(entry.role)} <span class="muted">@ ${escapeHtml(entry.company)}</span></div>
-        <p class="summary">${escapeHtml(entry.summary)}</p>
-        ${renderTags(entry.tags)}
-      </article>`;
-}
+// HIDDEN(work): function renderWorkEntry(entry: WorkEntry): string {
+  // HIDDEN(work): const place = entry.place ? ` ${muted(`· ${escapeHtml(entry.place)}`)}` : '';
+  // HIDDEN(work): return `
+      // HIDDEN(work): <article class="entry" data-reveal>
+        // HIDDEN(work): <div><span class="date">${escapeHtml(entry.dates)}</span>${place}</div>
+        // HIDDEN(work): <div class="role">${escapeHtml(entry.role)} <span class="muted">@ ${escapeHtml(entry.company)}</span></div>
+        // HIDDEN(work): <p class="summary">${escapeHtml(entry.summary)}</p>
+        // HIDDEN(work): ${renderTags(entry.tags)}
+      // HIDDEN(work): </article>`;
+// HIDDEN(work): }
 
-function renderWork(content: Content): string {
-  const { id, command: text } = content.sections.work;
-  return `
-    <section id="${id}" class="section section-work">
-      ${command(text)}
-      <div class="entries">${content.work.map(renderWorkEntry).join('')}
-      </div>
-    </section>`;
-}
+// HIDDEN(work): function renderWork(content: Content): string {
+  // HIDDEN(work): const { id, command: text } = content.sections.work;
+  // HIDDEN(work): return `
+    // HIDDEN(work): <section id="${id}" class="section section-work">
+      // HIDDEN(work): ${command(text)}
+      // HIDDEN(work): <div class="entries">${content.work.map(renderWorkEntry).join('')}
+      // HIDDEN(work): </div>
+    // HIDDEN(work): </section>`;
+// HIDDEN(work): }
 
 function renderEducationItem(item: EducationItem, index: number, count: number): string {
   const branch = index === count - 1 ? '└─' : '├─';
@@ -209,7 +209,7 @@ export function renderPage(content: Content, options: RenderOptions): string {
     </div>
     ${renderAbout(content)}
     ${renderStack(content)}
-    ${renderWork(content)}
+    ${/* HIDDEN(work): renderWork(content) */ ''}
     ${renderEducation(content)}
     ${renderContact(content)}
     ${renderPages(content)}

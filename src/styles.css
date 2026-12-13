@@ -91,9 +91,11 @@ button:focus-visible,
   gap: 8px;
 }
 
+/* HIDDEN(work):
 .section-work {
   gap: 16px;
 }
+*/
 
 .prompt {
   color: var(--accent);
