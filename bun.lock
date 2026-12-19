@@ -5,7 +5,7 @@
     "": {
       "name": "personal-site",
       "dependencies": {
-        "@marpisco/design": "github:marpisco/design#v0.1.1",
+        "@marpisco/design": "github:marpisco/design#v0.2.5",
       },
       "devDependencies": {
         "typescript": "^7.1.2",
@@ -14,7 +14,7 @@
     },
   },
   "packages": {
-    "@marpisco/design": ["@marpisco/design@github:marpisco/design#02f8210", {}, "marpisco-design-02f8210", "sha512-d9RsPUkPzZMlB4P/hjrUy9QKDQXAaHgO2LjTYh0E1TrZK4UfnzGvalCwnKYAOep5+LMFrcko+DnuYojKuWF7SA=="],
+    "@marpisco/design": ["@marpisco/design@github:marpisco/design#9f491a2", {}, "marpisco-design-9f491a2", "sha512-DLuen/PGC52QdZnAfJmR4LAvErsgJ3NUDogkiUxkGhuFd0cu7DTCVbtq7ay6mIm4qHQiGBeth+dbxuxwM6DClg=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 
