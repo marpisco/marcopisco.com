@@ -1,45 +1,15 @@
+@import '@marpisco/design/css/fonts.css';
+@import '@marpisco/design/css/tokens.css';
+@import '@marpisco/design/css/base.css';
+
 :root {
-  color-scheme: dark;
-  --bg: #0b0d0c;
-  --text: #c9d1c9;
-  --heading: #f0f3f0;
-  --muted: #6b736b;
-  --subtle: #9aa39a;
-  --accent: #7ee787;
-  --accent-hover: #b6f5bd;
-  --date: #e3b341;
-  --stack: #8fb8ff;
-  --danger: #ff7b72;
-  --tooltip-bg: #161a17;
-  --tooltip-border: #2f3630;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tooltip-bg: var(--surface);
+  --tooltip-border: var(--border);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-p {
-  margin: 0;
-}
-
-a {
-  color: var(--accent);
-  transition: color 150ms ease;
-}
-
-a:focus-visible,
-button:focus-visible,
 .tip:focus-visible {
-  outline: 1px dashed var(--accent);
-  outline-offset: 3px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .page {
@@ -96,18 +66,6 @@ button:focus-visible,
   gap: 16px;
 }
 */
-
-.prompt {
-  color: var(--accent);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.date {
-  color: var(--date);
-}
 
 .name {
   margin: 0;
@@ -359,10 +317,6 @@ button:focus-visible,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a:hover {
-    color: var(--accent-hover);
-  }
-
   .lang button:not([aria-pressed='true']):hover {
     color: var(--subtle);
   }

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal portfolio for [marcopisco.com](https://marcopisco.com): a single terminal-style page ("shell session") in English and European Portuguese. TypeScript + Vite + vanilla CSS, no framework, no runtime dependencies.
+Personal portfolio for [marcopisco.com](https://marcopisco.com): a single terminal-style page ("shell session") in English and European Portuguese. TypeScript + Vite + vanilla CSS, no framework, no runtime dependencies; the look comes from `@marpisco/design` (`github:marpisco/design#v0.1.0`), imported in `src/styles.css`. Tokens, base rules and the font live there; change them in that repo, then bump the tag here.
 
 ## Commands
 
@@ -43,7 +43,7 @@ Cloudflare Pages, Git integration on `marpisco/marcopisco.com` (the repo was ren
 - `src/konami.ts`, `src/snake.ts`, `src/snake-game.ts`, `src/sfx.ts`, `src/swipe.ts`: Easter egg. The Konami code (↑↑↓↓←→←→BA, or on touch screens the same swipes then two taps; listeners in `main.ts`) opens an ASCII snake game in a full-screen overlay appended to `body`, outside `#app`, so a re-render doesn't touch it. `konami.ts` and `snake.ts` are the pure, tested logic; `snake-game.ts` owns the DOM, keys and game loop; `sfx.ts` plays Web Audio blips with no audio files; `swipe.ts` turns touches into swipe/tap gestures (`readGesture` is pure and tested). Copy lives in `Content.snake`.
 - `src/ascii.ts`, `src/artem.ts`: the `$ artem marco.webp` pane, to the right of the hero like a tmux vertical split (`.split`, stacked below it under 760px). `artem.ts` draws `public/images/marco.webp` onto an 80x48 canvas and prints it as ASCII (`toGray` stretches the contrast, `toAscii` maps brightness to a glyph ramp). On hover the glyphs scramble in place like Minecraft's obfuscated text and vanish at random times (`scrambleFrame`) while the photo fades in underneath; leaving restores the art. `setupArtem()` runs after every `draw()`. With reduced motion the photo swaps in with no scramble or fade.
 - `awesome.html`, `src/awesome.ts`, `src/github.ts`: the "awesome projects" page (`/awesome`), a third Vite entry. Loaded live in the browser from the unauthenticated GitHub API: Marco's own repos (no forks) on top, then the repos he starred, grouped by language (`groupByLanguage`: biggest group first, most starred repo first, no language last). Cards show the owner's avatar, stars, description and up to five topics. It costs about 3 requests per visit out of 60 per hour per visitor IP; a failure shows `Content.awesome.error`. GitHub text is escaped in `renderAwesome`.
-- `src/styles.css`: color tokens on `:root`, dark-only (no theme toggle). Tooltip, cursor blink and `.pending` (not yet streamed) rules live here.
+- `src/styles.css`: imports fonts, tokens and base from `@marpisco/design` (colors on `:root`, dark-only, no theme toggle; the self-hosted JetBrains Mono comes from there, not Google Fonts). Page layout, tooltip, cursor blink and `.pending` (not yet streamed) rules live here, plus the legacy `--tooltip-bg`/`--tooltip-border` aliases.
 
 New content units should carry `data-reveal` so they stream like the rest.
 
