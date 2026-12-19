@@ -1,6 +1,7 @@
+import type { DurationUnits } from './wakatime';
 import type { Language } from './i18n';
 
-export type SectionKey = 'about' | 'stack' | /* HIDDEN(work): 'work' | */ 'education' | 'contact';
+export type SectionKey = 'about' | 'stack' | 'wakatime' | /* HIDDEN(work): 'work' | */ 'education' | 'contact';
 
 export type WorkEntry = {
   dates: string;
@@ -54,6 +55,15 @@ export type AwesomeWording = {
   error: string;
 };
 
+export type WakaTimeWording = {
+  lastWeek: string;
+  allTime: string;
+  since: string;
+  units: DurationUnits;
+  loading: string;
+  error: string;
+};
+
 export type Content = {
   htmlLang: string;
   navLabel: string;
@@ -72,11 +82,13 @@ export type Content = {
   notFound: { error: string; home: string };
   snake: SnakeWording;
   awesome: AwesomeWording;
+  wakatime: WakaTimeWording;
 };
 
 export const SECTION_ORDER: readonly SectionKey[] = [
   'about',
   'stack',
+  'wakatime',
   // HIDDEN(work): 'work',
   'education',
   'contact',
@@ -141,6 +153,7 @@ const en: Content = {
   sections: {
     about: { id: 'about', command: 'cat about.txt' },
     stack: { id: 'stack', command: 'ls stack/' },
+    wakatime: { id: 'wakatime', command: 'wakatime' },
     // HIDDEN(work): work: { id: 'work', command: 'git log work' },
     education: { id: 'edu', command: 'cat education.md' },
     contact: { id: 'contact', command: 'contact --list' },
@@ -286,6 +299,14 @@ const en: Content = {
     loading: 'Loading from GitHub...',
     error: 'GitHub is unavailable right now. Try again later.',
   },
+  wakatime: {
+    lastWeek: 'last 7 days',
+    allTime: 'all time',
+    since: 'since',
+    units: { hours: 'h', minutes: 'm' },
+    loading: 'Loading from WakaTime...',
+    error: 'WakaTime stats are unavailable right now. Try again later.',
+  },
 };
 
 const pt: Content = {
@@ -295,6 +316,7 @@ const pt: Content = {
   sections: {
     about: { id: 'sobre', command: 'cat sobre.txt' },
     stack: { id: 'stack', command: 'ls stack/' },
+    wakatime: { id: 'wakatime', command: 'wakatime' },
     // HIDDEN(work): work: { id: 'trabalho', command: 'git log trabalho' },
     education: { id: 'formacao', command: 'cat formacao.md' },
     contact: { id: 'contacto', command: 'contacto --lista' },
@@ -439,6 +461,14 @@ const pt: Content = {
     otherLanguage: 'outras',
     loading: 'A carregar do GitHub...',
     error: 'O GitHub está indisponível neste momento. Tenta mais tarde.',
+  },
+  wakatime: {
+    lastWeek: 'últimos 7 dias',
+    allTime: 'no total',
+    since: 'desde',
+    units: { hours: 'h', minutes: 'min' },
+    loading: 'A carregar do WakaTime...',
+    error: 'As estatísticas do WakaTime estão indisponíveis neste momento. Tenta mais tarde.',
   },
 };
 

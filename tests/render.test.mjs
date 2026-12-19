@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { CONTENT } from '../src/content.ts';
+import { CONTENT, SECTION_ORDER } from '../src/content.ts';
 import { escapeHtml, formatCdError, renderAwesome, renderNotFound, renderPage } from '../src/render.ts';
 
 describe('formatCdError', () => {
@@ -77,5 +77,20 @@ describe('contact', () => {
       expect(html).toContain('in/marcopisco');
       expect(html).not.toContain('marco-p-440068329');
     }
+  });
+});
+
+describe('wakatime copy', () => {
+  test('exists in both languages with the same keys', () => {
+    expect(Object.keys(CONTENT.en.wakatime)).toEqual(Object.keys(CONTENT.pt.wakatime));
+    for (const language of ['en', 'pt']) {
+      const { units, ...texts } = CONTENT[language].wakatime;
+      for (const value of [...Object.values(texts), ...Object.values(units)]) {
+        expect(value.length).toBeGreaterThan(0);
+      }
+      expect(CONTENT[language].sections.wakatime.command).toBe('wakatime');
+    }
+    expect(CONTENT.pt.wakatime.error).not.toBe(CONTENT.en.wakatime.error);
+    expect(SECTION_ORDER.indexOf('wakatime')).toBe(SECTION_ORDER.indexOf('stack') + 1);
   });
 });
