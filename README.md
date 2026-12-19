@@ -2,8 +2,11 @@
 
 Source of [marcopisco.com](https://marcopisco.com), Marco Pisco's personal site: a single terminal-style page in English and European Portuguese.
 
+[![CI](https://github.com/marpisco/marcopisco.com/actions/workflows/ci.yml/badge.svg)](https://github.com/marpisco/marcopisco.com/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/github/license/marpisco/marcopisco.com)](LICENSE)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fmarcopisco.com&label=marcopisco.com)](https://marcopisco.com)
+[![Cloudflare Pages](https://img.shields.io/badge/hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
 ![GitHub last commit](https://img.shields.io/github/last-commit/marpisco/marcopisco.com)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/marpisco/marcopisco.com)
 
 ## Stack
 
@@ -40,6 +43,10 @@ Cloudflare Pages builds the repository on every push. The settings are:
 - `BUN_VERSION=1.3.10`
 
 `main` deploys to production, and every other branch gets a preview URL on `*.marcopiscocom.pages.dev`.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Agents: [CLAUDE.md](CLAUDE.md).
 
 ## License
 
