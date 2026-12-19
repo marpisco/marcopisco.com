@@ -91,6 +91,7 @@ export const NAME = 'Marco Pisco';
 export const AWESOME_DIR = 'awesome';
 export const GITHUB_URL = 'https://github.com';
 export const GITHUB_USER = 'marpisco';
+export const WAKATIME_URL = 'https://api.marcopisco.com/wakatime';
 // Own repos left out of the awesome page.
 export const HIDDEN_OWN_REPOS: readonly string[] = ['0789-exercicios01', '0789-exercicios02', 'marpisco', 'old-site'];
 
