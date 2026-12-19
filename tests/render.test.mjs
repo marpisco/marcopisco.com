@@ -72,7 +72,7 @@ describe('contact', () => {
   test('links the clean LinkedIn address in both languages', () => {
     const presence = { status: 'offline', text: '' };
     for (const language of ['en', 'pt']) {
-      const html = renderPage(CONTENT[language], { language, presence });
+      const html = renderPage(CONTENT[language], { language, presence, wakatime: { kind: 'loading' } });
       expect(html).toContain('href="https://www.linkedin.com/in/marcopisco"');
       expect(html).toContain('in/marcopisco');
       expect(html).not.toContain('marco-p-440068329');
@@ -145,9 +145,9 @@ describe('renderWakaTime', () => {
       expect(html).toContain('<a href="#wakatime">./wakatime</a>');
       const stack = html.indexOf(`id="${CONTENT[language].sections.stack.id}" class="section"`);
       const waka = html.indexOf('<section id="wakatime"');
-      const work = html.indexOf('id="' + CONTENT[language].sections.work.id + '"');
+      const education = html.indexOf('id="' + CONTENT[language].sections.education.id + '"');
       expect(waka).toBeGreaterThan(stack);
-      expect(work).toBeGreaterThan(waka);
+      expect(education).toBeGreaterThan(waka);
     }
   });
 });
