@@ -114,8 +114,8 @@ export const CONTACT_ROWS = [
   { label: 'github', href: 'https://github.com/marpisco', text: 'github.com/marpisco' },
   {
     label: 'linkedin',
-    href: 'https://www.linkedin.com/in/marco-p-440068329/',
-    text: 'in/marco-p-440068329',
+    href: 'https://www.linkedin.com/in/marcopisco',
+    text: 'in/marcopisco',
   },
 ] as const;
 

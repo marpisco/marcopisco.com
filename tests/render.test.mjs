@@ -67,3 +67,15 @@ describe('renderPage', () => {
     }
   });
 });
+
+describe('contact', () => {
+  test('links the clean LinkedIn address in both languages', () => {
+    const presence = { status: 'offline', text: '' };
+    for (const language of ['en', 'pt']) {
+      const html = renderPage(CONTENT[language], { language, presence });
+      expect(html).toContain('href="https://www.linkedin.com/in/marcopisco"');
+      expect(html).toContain('in/marcopisco');
+      expect(html).not.toContain('marco-p-440068329');
+    }
+  });
+});
