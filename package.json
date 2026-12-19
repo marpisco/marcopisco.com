@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@marpisco/design": "github:marpisco/design#v0.1.0"
+    "@marpisco/design": "github:marpisco/design#v0.1.1"
   },
   "devDependencies": {
     "typescript": "^5.9.2",

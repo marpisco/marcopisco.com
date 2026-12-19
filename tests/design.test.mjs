@@ -29,7 +29,7 @@ describe('shared design package', () => {
 
   test('pins the design tag', () => {
     const pkg = JSON.parse(read('package.json'));
-    expect(pkg.dependencies['@marpisco/design']).toBe('github:marpisco/design#v0.1.0');
+    expect(pkg.dependencies['@marpisco/design']).toBe('github:marpisco/design#v0.1.1');
   });
 
   test('caches hashed assets for a year', () => {

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal portfolio for [marcopisco.com](https://marcopisco.com): a single terminal-style page ("shell session") in English and European Portuguese. TypeScript + Vite + vanilla CSS, no framework, no runtime dependencies; the look comes from `@marpisco/design` (`github:marpisco/design#v0.1.0`), imported in `src/styles.css`. Tokens, base rules and the font live there; change them in that repo, then bump the tag here.
+Personal portfolio for [marcopisco.com](https://marcopisco.com): a single terminal-style page ("shell session") in English and European Portuguese. TypeScript + Vite + vanilla CSS, no framework, no runtime dependencies; the look comes from `@marpisco/design` (`github:marpisco/design#v0.1.1`), imported in `src/styles.css`. Tokens, base rules and the font live there; change them in that repo, then bump the tag here.
 
 ## Commands
 
