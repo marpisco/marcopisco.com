@@ -465,3 +465,46 @@
     transform: translateX(-50%);
   }
 }
+
+.waka-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11ch) minmax(0, 1fr) 6ch 9ch;
+  align-items: center;
+  gap: 12px;
+}
+
+.waka-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.waka-bar {
+  height: 6px;
+  background: var(--border);
+}
+
+.waka-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.waka-percent,
+.waka-time {
+  color: var(--subtle);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .waka-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 4px;
+  }
+
+  .waka-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

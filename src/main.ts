@@ -11,10 +11,11 @@ import { setupArtem } from './artem';
 import { isKonami, pushKey } from './konami';
 import { getPresenceView, type PresenceState } from './lanyard';
 import { startPresence } from './presence';
-import { renderPage, updatePresence } from './render';
+import { renderPage, updatePresence, updateWakaTime, type WakaTimeData } from './render';
 import { getRevealedFlags, setupScrollReveal } from './reveal';
 import { listenForGestures } from './swipe';
 import { isSnakeOpen, openSnake } from './snake-game';
+import { fetchWakaTime } from './wakatime';
 import { INITIAL_TYPING_STATE, nextTypingState, type TypingState } from './typing';
 
 const TYPING_DELAY = 48;
@@ -29,6 +30,7 @@ if (!app) {
 
 let language = resolveLanguage(readSavedLanguage(), navigator.languages ?? [navigator.language]);
 let presenceState: PresenceState = { kind: 'connecting' };
+let wakatime: WakaTimeData = { kind: 'loading' };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -83,6 +85,7 @@ const draw = (): void => {
   app.innerHTML = renderPage(content(), {
     language,
     presence: getPresenceView(presenceState, language),
+    wakatime,
   });
   document.documentElement.lang = content().htmlLang;
   setupArtem();
@@ -127,3 +130,10 @@ startPresence((state) => {
   presenceState = state;
   updatePresence(getPresenceView(state, language));
 });
+
+fetchWakaTime()
+  .then((stats): WakaTimeData => ({ kind: 'ready', stats }), (): WakaTimeData => ({ kind: 'error' }))
+  .then((result) => {
+    wakatime = result;
+    updateWakaTime(content(), wakatime);
+  });
