@@ -17,13 +17,21 @@ import { ARTEM_IMAGE } from './artem';
 import { avatarUrl, formatStars, languageColor, repoUrl, type LanguageGroup, type Repo } from './github';
 import { LANGUAGES, type Language } from './i18n';
 import type { PresenceView } from './lanyard';
+import { barWidth, formatDuration, type LanguageShare, type WakaTimeStats } from './wakatime';
 
 export type RenderOptions = {
   language: Language;
   presence: PresenceView;
+  wakatime: WakaTimeData;
 };
 
+export type WakaTimeData =
+  | { kind: 'loading' }
+  | { kind: 'error' }
+  | { kind: 'ready'; stats: WakaTimeStats };
+
 const LABEL_WIDTH = 10;
+const WAKATIME_BODY_ID = 'wakatime-body';
 const HOME_PATH = '/';
 
 export function escapeHtml(text: string): string {
@@ -145,6 +153,41 @@ function renderStack(content: Content): string {
     // HIDDEN(work): </section>`;
 // HIDDEN(work): }
 
+function renderWakaTimeRow(language: LanguageShare, content: Content): string {
+  const { seconds, percent, name } = language;
+  return `<div class="waka-row"><span class="waka-name">${escapeHtml(name)}</span><span class="waka-bar"><span style="width: ${barWidth(percent)}%"></span></span><span class="waka-percent">${percent.toFixed(1)}%</span><span class="waka-time">${escapeHtml(formatDuration(seconds, content.wakatime.units))}</span></div>`;
+}
+
+export function renderWakaTimeBody(content: Content, data: WakaTimeData): string {
+  const { lastWeek, allTime, since, units, loading, error } = content.wakatime;
+  if (data.kind === 'loading') {
+    return `<div class="muted">${escapeHtml(loading)}</div>`;
+  }
+  if (data.kind === 'error') {
+    return `<div class="error" role="alert">${escapeHtml(error)}</div>`;
+  }
+
+  const { stats } = data;
+  const rows = stats.lastWeek.languages.map((language) => renderWakaTimeRow(language, content)).join('');
+  return `<div>${muted(escapeHtml(lastWeek))} ${escapeHtml(formatDuration(stats.lastWeek.totalSeconds, units))}</div>${rows}<div>${muted(escapeHtml(allTime))} ${escapeHtml(formatDuration(stats.allTime.totalSeconds, units))} ${muted(`(${escapeHtml(since)} ${escapeHtml(stats.allTime.start)})`)}</div>`;
+}
+
+export function renderWakaTime(content: Content, data: WakaTimeData): string {
+  const { id, command: text } = content.sections.wakatime;
+  return `
+    <section id="${id}" class="section">
+      ${command(text)}
+      <div id="${WAKATIME_BODY_ID}" class="wakatime" data-reveal>${renderWakaTimeBody(content, data)}</div>
+    </section>`;
+}
+
+export function updateWakaTime(content: Content, data: WakaTimeData): void {
+  const body = document.querySelector<HTMLElement>(`#${WAKATIME_BODY_ID}`);
+  if (body) {
+    body.innerHTML = renderWakaTimeBody(content, data);
+  }
+}
+
 function renderEducationItem(item: EducationItem, index: number, count: number): string {
   const branch = index === count - 1 ? '└─' : '├─';
   const subtitle = item.subtitle ? ` ${muted(item.subtitle)}` : '';
@@ -209,6 +252,7 @@ export function renderPage(content: Content, options: RenderOptions): string {
     </div>
     ${renderAbout(content)}
     ${renderStack(content)}
+    ${renderWakaTime(content, options.wakatime)}
     ${/* HIDDEN(work): renderWork(content) */ ''}
     ${renderEducation(content)}
     ${renderContact(content)}

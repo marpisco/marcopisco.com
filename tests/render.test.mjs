@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { CONTENT, SECTION_ORDER } from '../src/content.ts';
-import { escapeHtml, formatCdError, renderAwesome, renderNotFound, renderPage } from '../src/render.ts';
+import { escapeHtml, formatCdError, renderAwesome, renderNotFound, renderPage, renderWakaTime } from '../src/render.ts';
 
 describe('formatCdError', () => {
   test('builds the bash-style error line', () => {
@@ -60,7 +60,7 @@ describe('renderPage', () => {
   test('lists the other pages after contact, linking in the same tab', () => {
     const presence = { status: 'offline', text: '' };
     for (const language of ['en', 'pt']) {
-      const html = renderPage(CONTENT[language], { language, presence });
+      const html = renderPage(CONTENT[language], { language, presence, wakatime: { kind: 'loading' } });
       expect(html).toContain('ls /var/www/');
       expect(html).toContain(`<a href="/awesome">awesome</a>   - ${CONTENT[language].awesome.title}`);
       expect(html.indexOf('ls /var/www/')).toBeGreaterThan(html.indexOf(CONTENT[language].sections.contact.command));
@@ -92,5 +92,62 @@ describe('wakatime copy', () => {
     }
     expect(CONTENT.pt.wakatime.error).not.toBe(CONTENT.en.wakatime.error);
     expect(SECTION_ORDER.indexOf('wakatime')).toBe(SECTION_ORDER.indexOf('stack') + 1);
+  });
+});
+
+const stats = (languages = [{ name: 'C#', seconds: 3600, percent: 4.48 }]) => ({
+  lastWeek: { start: '2026-12-12', end: '2026-12-18', totalSeconds: 80280, languages },
+  allTime: { start: '2024-01-18', end: '2026-12-18', totalSeconds: 4803660, languages },
+});
+const ready = (languages) => ({ kind: 'ready', stats: stats(languages) });
+const count = (text, part) => text.split(part).length - 1;
+
+describe('renderWakaTime', () => {
+  test('ready state shows totals, languages and bars in both languages', () => {
+    const en = renderWakaTime(CONTENT.en, ready());
+    expect(en).toContain('22h 18m');
+    expect(en).toContain('last 7 days');
+    expect(en).toContain('since 2024-01-18');
+    expect(en).toContain('style="width: 4%"');
+    const pt = renderWakaTime(CONTENT.pt, ready());
+    expect(pt).toContain('últimos 7 dias');
+    expect(pt).toContain('desde 2024-01-18');
+    expect(pt).toContain('22h 18min');
+  });
+
+  test('escapes language names from the API', () => {
+    const html = renderWakaTime(CONTENT.en, ready([{ name: '<script>x</script> & y', seconds: 0, percent: 0 }]));
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;');
+    expect(html).toContain('style="width: 0%"');
+  });
+
+  test('error and loading states', () => {
+    for (const language of ['en', 'pt']) {
+      const { error, loading } = CONTENT[language].wakatime;
+      const failed = renderWakaTime(CONTENT[language], { kind: 'error' });
+      expect(failed).toContain('role="alert"');
+      expect(failed).toContain(error);
+      expect(renderWakaTime(CONTENT[language], { kind: 'loading' })).toContain(loading);
+    }
+  });
+
+  test('exactly two data-reveal units (command and body) in every state', () => {
+    for (const data of [{ kind: 'loading' }, { kind: 'error' }, ready()]) {
+      expect(count(renderWakaTime(CONTENT.en, data), 'data-reveal')).toBe(2);
+    }
+  });
+
+  test('renderPage places the section right after the stack and links ./wakatime', () => {
+    const presence = { status: 'offline', text: '' };
+    for (const language of ['en', 'pt']) {
+      const html = renderPage(CONTENT[language], { language, presence, wakatime: ready() });
+      expect(html).toContain('<a href="#wakatime">./wakatime</a>');
+      const stack = html.indexOf(`id="${CONTENT[language].sections.stack.id}" class="section"`);
+      const waka = html.indexOf('<section id="wakatime"');
+      const work = html.indexOf('id="' + CONTENT[language].sections.work.id + '"');
+      expect(waka).toBeGreaterThan(stack);
+      expect(work).toBeGreaterThan(waka);
+    }
   });
 });
