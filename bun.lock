@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "personal-site",
+      "dependencies": {
+        "@marpisco/design": "github:marpisco/design#v0.1.1",
+      },
       "devDependencies": {
         "typescript": "^5.9.2",
         "vite": "^7.1.3",
@@ -62,6 +65,8 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.27.3", "", { "os": "win32", "cpu": "ia32" }, "sha512-QLKSFeXNS8+tHW7tZpMtjlNb7HKau0QDpwm49u0vUp9y1WOF+PEzkU84y9GqYaAVW8aH8f3GcBck26jh54cX4Q=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.27.3", "", { "os": "win32", "cpu": "x64" }, "sha512-4uJGhsxuptu3OcpVAzli+/gWusVGwZZHTlS63hh++ehExkVT8SgiEf7/uC/PclrPPkLhZqGgCTjd0VWLo6xMqA=="],
+
+    "@marpisco/design": ["@marpisco/design@github:marpisco/design#02f8210", {}, "marpisco-design-02f8210", "sha512-d9RsPUkPzZMlB4P/hjrUy9QKDQXAaHgO2LjTYh0E1TrZK4UfnzGvalCwnKYAOep5+LMFrcko+DnuYojKuWF7SA=="],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.59.0", "", { "os": "android", "cpu": "arm" }, "sha512-upnNBkA6ZH2VKGcBj9Fyl9IGNPULcjXRlg0LLeaioQWueH30p6IXtJEbKAgvyv+mJaMxSm1l6xwDXYjpEMiLMg=="],
 
